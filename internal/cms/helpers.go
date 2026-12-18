@@ -27,6 +27,10 @@ func (l nopLocker) Lock() {}
 
 func (l nopLocker) Unlock() {}
 
+func IsCMSMaintenanceRequest(req *ytsys.SystemMaintenanceRequest) bool {
+	return req.User == robotCMS
+}
+
 func containCMSMaintenanceRequest(reqs ytsys.SystemMaintenanceRequestMap, t yt.MaintenanceType) bool {
 	for _, req := range reqs {
 		if req.User == robotCMS && req.Type == t {

@@ -22,6 +22,7 @@ type DiscoveryClient interface {
 
 	SetMaintenance(ctx context.Context, c ytsys.Component, req *ytsys.MaintenanceRequest) error
 	UnsetMaintenance(ctx context.Context, c ytsys.Component, requestID string) error
+	GetSystemMaintenanceRequests(ctx context.Context, node *ytsys.Node) (ytsys.SystemMaintenanceRequestMap, error)
 	HasMaintenanceAttr(ctx context.Context, c ytsys.Component) (ytsys.YTBool, error)
 
 	SetTag(ctx context.Context, path ypath.Path, tag string) error
@@ -73,5 +74,6 @@ type DiscoveryClient interface {
 	GetDiskIDsMismatched(ctx context.Context, node *ytsys.Node) (*bool, error)
 	GetDataNodeDiskInfos(ctx context.Context, node *ytsys.Node) ([]ytsys.DataNodeDiskInfo, error)
 	RequestRestart(ctx context.Context, addr *ytsys.Addr) error
+	HasDiskScope(ctx context.Context, node *ytsys.Node) (bool, error)
 	GetNodeStartTime(ctx context.Context, node *ytsys.Node) (*yson.Time, error)
 }

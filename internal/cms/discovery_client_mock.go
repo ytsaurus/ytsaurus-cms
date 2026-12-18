@@ -294,6 +294,36 @@ func (mr *MockDiscoveryClientMockRecorder) GetStrongGuaranteeResources(ctx, path
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetStrongGuaranteeResources", reflect.TypeOf((*MockDiscoveryClient)(nil).GetStrongGuaranteeResources), ctx, path)
 }
 
+// GetSystemMaintenanceRequests mocks base method.
+func (m *MockDiscoveryClient) GetSystemMaintenanceRequests(ctx context.Context, node *ytsys.Node) (ytsys.SystemMaintenanceRequestMap, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetSystemMaintenanceRequests", ctx, node)
+	ret0, _ := ret[0].(ytsys.SystemMaintenanceRequestMap)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetSystemMaintenanceRequests indicates an expected call of GetSystemMaintenanceRequests.
+func (mr *MockDiscoveryClientMockRecorder) GetSystemMaintenanceRequests(ctx, node any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetSystemMaintenanceRequests", reflect.TypeOf((*MockDiscoveryClient)(nil).GetSystemMaintenanceRequests), ctx, node)
+}
+
+// HasDiskScope mocks base method.
+func (m *MockDiscoveryClient) HasDiskScope(ctx context.Context, node *ytsys.Node) (bool, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "HasDiskScope", ctx, node)
+	ret0, _ := ret[0].(bool)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// HasDiskScope indicates an expected call of HasDiskScope.
+func (mr *MockDiscoveryClientMockRecorder) HasDiskScope(ctx, node any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "HasDiskScope", reflect.TypeOf((*MockDiscoveryClient)(nil).HasDiskScope), ctx, node)
+}
+
 // HasMaintenanceAttr mocks base method.
 func (m *MockDiscoveryClient) HasMaintenanceAttr(ctx context.Context, c ytsys.Component) (ytsys.YTBool, error) {
 	m.ctrl.T.Helper()
